@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Blog
+permalink: blog.html
+---
+    <div class="blog-layout">
+        <p class="blog-intro">🎟️ thoughts, updates, and whatever else.</p>
+
+        <div id="postList">
+{%- set basePath = "" -%}
+{%- for post in collections.posts | reverse %}
+{% include "post-card.njk" %}
+{%- endfor %}
+        </div>
+    </div>

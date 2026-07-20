@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections
+  size: 1
+  alias: tag
+  filter: ["all", "posts"]
+permalink: "tags/{{ tag | slugify }}.html"
+basePath: "../"
+eleventyComputed:
+  title: "#{{ tag }}"
+eleventyExcludeFromCollections: true
+---
+    <div class="blog-layout">
+        <a class="post-nav-back" href="../blog.html">&lt; back to all posts</a>
+        <p class="blog-intro">🎟️ posts tagged <span class="tag-page-name">{{ tag }}</span> — {{ collections[tag].length }} post{% if collections[tag].length != 1 %}s{% endif %}</p>
+
+        <div id="postList">
+{%- for post in collections[tag] | reverse %}
+{% include "post-card.njk" %}
+{%- endfor %}
+        </div>
+    </div>
