@@ -11,7 +11,9 @@ permalink: index.html
         <aside class="sidebar-left">
             <!-- Profile Picture -->
             <div class="profile">
-                <img src="assets/Guideau muted.png" alt="Guideau | The Witch and the Beast ">
+                <!-- width/height = the image's real size. It lets the browser save the right amount of space
+                     BEFORE the picture loads, so nothing jumps around. -->
+                <img src="assets/guideau-muted-2.jpg" width="600" height="600" alt="Guideau | The Witch and the Beast">
             </div>
 
             <!-- Status.cafe Widget -->
@@ -50,24 +52,27 @@ permalink: index.html
         <!-- MAIN CONTENT -->
         <main class="main-content">
             <h2>Hi!</h2>
-            <p style="font-size: 30px; text-align: center; text-shadow: 0 0 8px rgba(234, 89, 215, 0.6); line-height: 1.5;">📼🕸️</p>
+            <!-- (The 📼🕸️ icons were here. Blank on purpose for now. Put a pixel icon back later if you find one you love!) -->
 
             <p class="intro">
                 Welcome to my little digital corner—a home for my interests and fleeting thoughts. This site is a digital collective of my ongoing journey in self-documentation.
             </p>
 
-            <div class="ticket-link">
+            {#- 🎟️ THE TICKET.
+                "collections.posts | last" = your newest post, so this ticket always
+                points to it and shows its title. You never edit this when you publish.
+                The picture is assets/ticket.png. Swap that file to change how it looks.
+                alt="" on the image + aria-label on the link = screen readers say
+                "Take a ticket: read <title>" once, instead of reading it twice. -#}
 {%- set latest = collections.posts | last %}
-                <a href="blog/{{ latest.fileSlug }}.html">
-                    <span class="ticket-icon">🎟️</span>
-                    <span class="ticket-text">
-                        <strong>Take a ticket</strong>
-                        <span>for "{{ latest.data.title }}"</span>
-                    </span>
+            <div class="ticket">
+                <a class="ticket-link" href="blog/{{ latest.fileSlug }}.html" aria-label="Take a ticket: read {{ latest.data.title }}">
+                    <img class="ticket-img" src="assets/ticket.png" width="720" height="200" alt="">
+                    <span class="ticket-title"><span>{{ latest.data.title }}</span></span>
                 </a>
             </div>
 
-            <p style="font-size: 12px; text-align: center; opacity: 0.7;">🚧 This site is a work in progress, best viewed on desktop 🚧</p>
+            <p class="wip-note">🚧 This site is a work in progress, best viewed on desktop 🚧</p>
         </main>
 
         <!-- RIGHT SIDEBAR -->
@@ -75,7 +80,7 @@ permalink: index.html
 
             <!-- Name Picture -->
             <div class="profile">
-                <img src="assets/cooltext luvsyre logo.png" alt="luvsyre">
+                <img src="assets/luvsyre-logo.png" width="491" height="97" alt="luvsyre">
             </div>
 
             <div class="interests">

@@ -5,8 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if title %}{{ title }} — {% endif %}Game Over Diaries</title>
 
-    <link rel="icon" type="image/x-icon" href="{{ basePath }}assets/favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <!-- Tells the browser "this site is dark" right away, so you never get a white blink. -->
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#000000">
+    <style>html{background:#000;color-scheme:dark}</style>
+
+    <!-- Tab icon. The ?v=2 is a "new version" sticker so browsers fetch the new icon instead of the old cached one. -->
+    <link rel="icon" href="{{ basePath }}assets/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" type="image/png" href="{{ basePath }}assets/favicon-32.png?v=2" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ basePath }}assets/apple-touch-icon.png?v=2">
+
+    <!-- "Preload" = grab the fonts FIRST, before the browser even finishes reading the page.
+         This is the main fix for the text swapping fonts as it loads.
+         (crossorigin is required for fonts, even though they're on your own site.) -->
+    <link rel="preload" href="{{ basePath }}assets/fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ basePath }}assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ basePath }}assets/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
     <link rel="stylesheet" href="{{ basePath }}style.css">
 </head>
 <body>
