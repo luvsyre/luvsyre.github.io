@@ -298,6 +298,23 @@ a:hover {
     margin-bottom: 30px;
 }
 
+/* little pixel icons, they take the pink from --accent (more in CODE-NOTES.md: "Pixel icons") */
+.icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    vertical-align: -5px;
+    background-color: var(--accent);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    image-rendering: pixelated;
+}
+.icon-small { width: 16px; height: 16px; margin: 0 4px; vertical-align: -3px; }
+.icon-cobweb { --icon: url(assets/icons/cobweb.svg); }
+.icon-paperclip { --icon: url(assets/icons/paperclip.svg); }
+.icon-headphones { --icon: url(assets/icons/headphones.svg); }
+
 /* right column is a flex column so the rating can sit at the bottom (more in CODE-NOTES.md: "Game rating graphic") */
 .sidebar-right {
     display: flex;
@@ -305,7 +322,7 @@ a:hover {
 }
 
 .game-rating {
-    width: 120px;
+    width: 96px;
     height: auto;          /* keeps the picture from stretching */
     margin-top: auto;      /* pushes it to the bottom of the column */
     align-self: flex-end;  /* right-aligned */
