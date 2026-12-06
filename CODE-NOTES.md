@@ -40,4 +40,5 @@ Everything about how the widget looks (spinning disc, glow, glitch, transparent 
 The iframe is `height="122"` (the widget's real height) and has a `title` so screen readers know what it is. The link is also saved in `docs/jamlog-url.txt`.
 
 ## Game rating graphic
-*(Claude Code fills this in when it adds it.)*
+*Files: `src/index.njk` (the `<img class="game-rating">`), `src/style.css` (`.sidebar-right`, `.game-rating`), `src/assets/game-rating.png`.*
+The rating sticker sits at the bottom of the right column, just above the footer. The trick: the page is a grid, and grid columns are all as tall as the tallest one. Making `.sidebar-right` a flex column and giving the image `margin-top: auto` pushes it to the bottom, even if the column's text is short. `align-self: flex-end` right-aligns it. The picture file is 240x360 (twice as big, so it stays sharp on sharp screens) and shows at 120x180. On phones the columns stack, so it centers instead. Alt text: "Rated G by G.O.D.T.C". To change: edit the width in `.game-rating` and the `width`/`height` on the `<img>` (keep the 2:3 shape).

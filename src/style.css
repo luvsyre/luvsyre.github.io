@@ -298,6 +298,19 @@ a:hover {
     margin-bottom: 30px;
 }
 
+/* right column is a flex column so the rating can sit at the bottom (more in CODE-NOTES.md: "Game rating graphic") */
+.sidebar-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.game-rating {
+    width: 120px;
+    height: auto;          /* keeps the picture from stretching */
+    margin-top: auto;      /* pushes it to the bottom of the column */
+    align-self: flex-end;  /* right-aligned */
+}
+
 .profile img {
     width: 100%;
     height: auto;   /* needed now that the <img> tags have width/height attributes, otherwise the picture stretches */
@@ -806,6 +819,11 @@ footer {
     .sidebar-left,
     .sidebar-right {
         order: 2;
+    }
+
+    .game-rating {
+        align-self: center;  /* centered on phones */
+        margin-top: 20px;
     }
     
     .main-content {
