@@ -37,6 +37,7 @@ Putting the picture's real size on the `<img>` lets the browser save the right a
 ## Jamlog widget (Last Song)
 *File: `src/index.njk` (the iframe).*
 Everything about how the widget looks (spinning disc, glow, glitch, transparent background) is saved inside its long link. Change the design on the Jamlog site and you get a **new link**; paste it into the iframe's `src`. The disc may keep spinning for a bit after you pause because Last.fm is slow to say "stopped."
+The iframe is `height="122"` (the widget's real height) and has a `title` so screen readers know what it is. The link is also saved in `docs/jamlog-url.txt`.
 
 ## Game rating graphic
 *(Claude Code fills this in when it adds it.)*
