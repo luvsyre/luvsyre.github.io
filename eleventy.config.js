@@ -20,6 +20,15 @@ module.exports = function (eleventyConfig) {
     collectionApi.getFilteredByGlob("src/posts/*.md")
   );
 
+  // A list of every tag with how many posts use it, for the "all tags" page (tags/index.html).
+  eleventyConfig.addCollection("tagList", (collectionApi) => {
+    const counts = {};
+    collectionApi.getFilteredByGlob("src/posts/*.md").forEach((post) => {
+      (post.data.tags || []).forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
+    });
+    return Object.keys(counts).sort().map((name) => ({ name, count: counts[name] }));
+  });
+
   // ---- 3. Date filter: 2026-07-10 → "July 10, 2026" ----
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     const d = new Date(dateObj);

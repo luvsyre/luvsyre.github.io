@@ -1,6 +1,8 @@
 ---
 layout: layouts/base.njk
 ---
+{%- set olderPost = collections.posts | getPreviousCollectionItem(page) -%}
+{%- set newerPost = collections.posts | getNextCollectionItem(page) -%}
     <div class="blog-layout">
         <a class="post-nav-back" href="../blog.html">&lt; back to all posts</a>
         <article class="post-full">
@@ -11,4 +13,11 @@ layout: layouts/base.njk
 {{ content | safe }}
             </div>
         </article>
+
+        {#- previous (older) / all posts / next (newer). The empty <span>s keep "All posts" centered when one side is missing. #}
+        <nav class="post-pager" aria-label="More posts">
+            {% if olderPost %}<a class="pager-prev" href="{{ olderPost.fileSlug }}.html" rel="prev"><span class="pager-label">&lt; Previous</span><span class="pager-title">{{ olderPost.data.title }}</span></a>{% else %}<span></span>{% endif %}
+            <a class="pager-all" href="../blog.html">All posts</a>
+            {% if newerPost %}<a class="pager-next" href="{{ newerPost.fileSlug }}.html" rel="next"><span class="pager-label">Next &gt;</span><span class="pager-title">{{ newerPost.data.title }}</span></a>{% else %}<span></span>{% endif %}
+        </nav>
     </div>

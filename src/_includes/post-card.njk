@@ -7,6 +7,5 @@
                 <h2><a href="{{ basePath }}blog/{{ post.fileSlug }}.html">{{ post.data.title }}</a></h2>
                 <div class="post-meta">{{ post.date | readableDate }}</div>
                 <p class="post-excerpt">{{ post.data.excerpt }}</p>
-                <div class="post-tags">{% for tag in post.data.tags %}<a href="{{ basePath }}tags/{{ tag | slugify }}.html">{{ tag }}</a>{% endfor %}</div>
                 <a class="read-more" href="{{ basePath }}blog/{{ post.fileSlug }}.html">read more &gt;</a>
             </article>

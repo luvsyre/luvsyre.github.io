@@ -74,3 +74,15 @@ The pink glow on hover is the `drop-shadow(...)` line. Its last number (0.2) is 
 ## Post font
 *Files: `src/assets/fonts/atkinson-hyperlegible-*.woff2`, `src/style.css` (`@font-face`, `.post-body`, `.post-excerpt`), `base.njk` (preload).*
 Blog writing uses Atkinson Hyperlegible, a font made to be easy to read (letters like I, l and 1 look different). It's only used on post text and the little excerpts; everything else keeps JetBrains Mono and VT323. The font files come from the `@fontsource/atkinson-hyperlegible` npm package; I copied the four "latin" files (regular, italic, bold, bold italic) into `assets/fonts/`. Only the regular one is preloaded, and only on pages that show posts (`postFont: true` in the page's front matter turns that on). Post text is 17px with 1.75 line spacing and about 65 characters per line. Links inside writing are underlined so color isn't the only clue.
+
+## Tags (outlined pills + the tags pages)
+*Files: `src/_includes/layouts/post.njk` (pills), `src/_includes/post-card.njk` (no tags on previews), `src/tags.njk` (one page per tag), `src/tags-index.njk` (all tags), `eleventy.config.js` (`tagList`), `src/style.css` (`.post-tags a`, `.tag-pill`).*
+Tags only show **inside an opened post** now, not on the blog list previews. They're outlined pills: see-through with a thin border in `--tag-color`, and they fill in on hover or when you Tab to them (the focus ring is for keyboard users). Every tag links to its own page, `tags/<tag>.html`, which lists that tag's posts (Eleventy makes one for each tag it finds, so a new tag in a post's front matter just works). `tags/index.html` lists every tag with a count; the `tagList` collection in `eleventy.config.js` is what counts them. The blog page has a "browse by tag" link to it. `tags.njk` has `filter: [... "tagList"]` so Eleventy doesn't mistake that helper list for a tag; if you add another custom collection, add its name there too.
+
+## Previous / All posts / Next
+*Files: `src/_includes/layouts/post.njk`, `src/style.css` (`.post-pager`).*
+Under each post: "Previous" (the older post), "All posts" (the blog page) and "Next" (the newer one). Eleventy's built-in `getPreviousCollectionItem` and `getNextCollectionItem` find the neighbors using the posts' dates. On the oldest post there's no Previous, and on the newest no Next; an empty `<span>` holds the spot so "All posts" stays centered. On phones "All posts" drops to its own row.
+
+## Back to top
+*Files: `src/_includes/layouts/base.njk` (button + script), `src/style.css` (`.back-to-top`).*
+A small round button at the bottom-right that appears after you scroll down 400px. It's a real `<button>` with `aria-label="Back to top"`, so keyboard and screen reader users can use it. It scrolls smoothly, except when "reduce motion" is on, then it just jumps. After it scrolls, it moves keyboard focus to the page header (`id="top"`) so you don't lose your place when the button hides itself. Change the 400 in the script to make it appear sooner or later; its colors come from `--accent` and `--card-bg`.

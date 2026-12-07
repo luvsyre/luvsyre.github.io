@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: All tags
+permalink: tags/index.html
+basePath: "../"
+eleventyExcludeFromCollections: true
+---
+    <div class="blog-layout">
+        <a class="post-nav-back" href="../blog.html">&lt; back to all posts</a>
+        <p class="blog-intro">🎟️ every tag, and how many posts use it</p>
+
+        <ul class="tag-index">
+{%- for tag in collections.tagList %}
+            <li><a class="tag-pill" href="{{ tag.name | slugify }}.html">{{ tag.name }} <span class="tag-count">{{ tag.count }}</span></a></li>
+{%- endfor %}
+        </ul>
+    </div>
