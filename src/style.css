@@ -1,25 +1,51 @@
 /* =====================================================================
    🎛️ THE COLOR CONTROL PANEL
-   These are your site's colors, all in one spot. Change one here and it
-   changes everywhere that uses it (that's what var(--name) means below).
-   Want a different pink for the nav? Change --pink-muted. That's it.
+   Every color lives here, once per theme. Kaz Kaan is the default (:root),
+   Marceline overrides it below. Everywhere else says var(--name).
+   More in CODE-NOTES.md: "Color control panel" and "Theme switching".
    ===================================================================== */
 :root {
-    --accent: #ea59d7;        /* your hot pink: headings, links, borders */
-    --pink-muted: #c9a8d6;    /* softer pink: nav links you're NOT on */
-    --text: #e8e2ec;          /* main body text (a little softer than pure white) */
+    /* ----- Kaz Kaan (default, black + hot pink) ----- */
+    --page-bg: #000000;       /* the page */
+    --card-bg: #0f0b1c;       /* blog cards, widgets */
+    --accent: #ea59d7;        /* borders, bullets, icons, bars */
+    --heading: #ea59d7;       /* headings + post titles */
+    --link: #ea59d7;          /* links */
+    --link-hover: #ea59d7;    /* links when hovered (the glow does the work here) */
+    --link-underline: none;   /* "underline" in Marceline; paragraph links always get one */
+    --text: #e8e2ec;          /* main body text */
     --text-soft: #d9d2dd;     /* intro text, excerpts */
-    --text-faint: #8e7d97;    /* dates + the "work in progress" note */
+    --text-faint: #8e7d97;    /* dates, footer credit, the "work in progress" note */
+    --pink-muted: #c9a8d6;    /* nav links you're NOT on */
     --name-pink: #d6b4d2;     /* names on the About cards (later) */
-    --tag-bg: #f2ccee;        /* the little tag pills */
-    --card-bg: #0a0a1a;       /* blog cards, widgets */
-    --icon-silver: #c8c4ce;   /* paperclip + headphones icons: dim silver so they don't fight the pink */
-    --border-faint: rgba(234, 89, 215, 0.35); /* the "quiet" pink border on opened posts */
+    --tag-color: #f2ccee;     /* tag pills + a few light-pink labels */
+    --ink: #0a0a1a;           /* dark text that sits ON pink / light buttons */
+    --icon-silver: #c8c4ce;   /* paperclip + headphones icons */
+    --bar-track: #1a0a1a;     /* empty part of the goal bar */
+    --line: #2a1a2a;          /* quiet divider lines */
+    --star: #ffd700;          /* journal star hover */
+    --glow-rgb: 234, 89, 215; /* the glow's color as plain numbers (red, green, blue) */
+    --ticket-ink: #f2ccee;    /* ticket title color; the ticket picture is dark in both themes */
 
-    /* The glow. It used to be 0.6 strength, now about half of that.
-       If it ever feels too dim, raise the 0.3. Too bright? Lower it. */
-    --glow: 0 0 6px rgba(234, 89, 215, 0.3);
-    --glow-hover: 0 0 6px rgba(234, 89, 215, 0.45);
+    /* derived from the numbers above, so you don't edit these */
+    --border-faint: rgba(var(--glow-rgb), 0.35);
+    --glow: 0 0 6px rgba(var(--glow-rgb), 0.3);
+    --glow-hover: 0 0 6px rgba(var(--glow-rgb), 0.45);
+}
+
+/* ----- Marceline (deep indigo + bright pink). Only the colors that CHANGE are listed. ----- */
+:root[data-theme="marceline"] {
+    --page-bg: #1a1838;
+    --card-bg: #241f4a;
+    --accent: #ff7ae6;
+    --heading: #ff7ae6;
+    --link: #c9a8d6;
+    --link-hover: #ff7ae6;
+    --link-underline: underline;
+    --text-faint: #a898b2;
+    --bar-track: #1a1838;
+    --line: #3a3470;
+    --glow-rgb: 255, 122, 230;
 }
 
 /* =====================================================================
@@ -89,7 +115,7 @@
    it works even before this file arrives.)
    ===================================================================== */
 html {
-    background-color: #000000;
+    background-color: var(--page-bg);
     color-scheme: dark;
 }
 
@@ -113,7 +139,7 @@ html {
 }
 
 body {
-    background-color: #000000;
+    background-color: var(--page-bg);
     color: var(--text);   /* was pure white, now a softer off-white */
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
@@ -123,7 +149,7 @@ body {
 
 /* ===== TYPOGRAPHY ===== */
 h1, h2, h3 {
-    color: #ea59d7;
+    color: var(--heading);
     font-family: 'VT323', monospace;
     letter-spacing: 2px;
     text-transform: capitalize;
@@ -151,7 +177,7 @@ p {
 }
 
 blockquote {
-    border-left: 3px solid #ea59d7;
+    border-left: 3px solid var(--accent);
     padding-left: 16px;
     margin: 16px 0;
     opacity: 0.9;
@@ -159,13 +185,22 @@ blockquote {
 }
 
 a {
-    color: #ea59d7;
-    text-decoration: none;
+    color: var(--link);
+    text-decoration: var(--link-underline);
+    text-underline-offset: 3px;
     transition: all 0.3s ease;
 }
 
 a:hover {
+    color: var(--link-hover);
     text-shadow: var(--glow-hover);
+}
+
+/* these links never get the Marceline underline (nav, ticket, tag pills) */
+.site-nav a,
+.ticket-link,
+.post-tags a {
+    text-decoration: none;
 }
 
 /* ===== NAV BAR ===== */
@@ -190,15 +225,42 @@ a:hover {
 
 .site-nav a:hover,
 .site-nav a.active {
-    color: #ea59d7;
+    color: var(--heading);
 }
 
 .site-nav .nav-sep {
-    color: #ea59d7;
+    color: var(--accent);
     opacity: 0.6;
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
     align-self: center;
+}
+
+/* theme switch button, sits under the nav (more in CODE-NOTES.md: "Theme switching") */
+.theme-bar {
+    text-align: center;
+    margin: -8px 0 16px;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-faint);
+    border-radius: 999px;
+    color: var(--text-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* ===== INTRO ===== */
@@ -225,7 +287,7 @@ a:hover {
     --tix-top: 22%;
     --tix-width: 58%;
     --tix-height: 62%;
-    --tix-ink: var(--tag-bg);   /* title color. Dark paper = light ink, light paper = dark ink */
+    --tix-ink: var(--ticket-ink);   /* title color. Dark paper = light ink, light paper = dark ink */
 
     max-width: 360px;
     margin: 24px auto;
@@ -272,7 +334,7 @@ a:hover {
 @media (hover: hover) {
     .ticket-link:hover {
         transform: rotate(0deg) scale(1.03);
-        filter: drop-shadow(0 0 6px rgba(234, 89, 215, 0.2));   /* half the old glow, was 8px / 0.4 */
+        filter: drop-shadow(0 0 6px rgba(var(--glow-rgb), 0.2));   /* half the old glow, was 8px / 0.4 */
     }
 }
 
@@ -362,11 +424,15 @@ a:hover {
     align-self: flex-end;  /* right-aligned */
 }
 
+.blend-black {
+    mix-blend-mode: lighten;   /* pictures with a baked-in black background: black becomes the page color */
+}
+
 .profile img {
     width: 100%;
     height: auto;   /* needed now that the <img> tags have width/height attributes, otherwise the picture stretches */
     border-radius: 8px;
-    border: 0px solid #ea59d7;
+    border: 0px solid var(--accent);
     margin-bottom: 20px;
 }
 
@@ -394,7 +460,7 @@ a:hover {
 
 .link-list li::before {
     content: '> ';
-    color: #ea59d7;
+    color: var(--accent);
 }
 
 /* ===== RIGHT SIDEBAR LISTS ===== */
@@ -425,7 +491,7 @@ a:hover {
     font-size: 12px;
     text-transform: capitalize;
     letter-spacing: 1px;
-    color: #f2ccee;
+    color: var(--tag-color);
     margin: 14px 0 6px;
 }
 
@@ -474,8 +540,8 @@ footer {
 #statuscafe {
     min-height: 96px;   /* holds the spot open so the page doesn't jump when the status loads in */
     padding: 12px;
-    background-color: #000000;
-    border: 1px solid #ea59d7;
+    background-color: var(--page-bg);
+    border: 1px solid var(--accent);
     border-radius: 4px;
     font-family: 'JetBrains Mono', monospace;
     color: var(--text);
@@ -486,7 +552,7 @@ footer {
     margin-bottom: 8px;
     font-family: 'VT323', monospace;
     font-size: 15px;
-    color: #ea59d7;
+    color: var(--heading);
     text-transform: lowercase;
     letter-spacing: 2px;
     text-shadow: var(--glow);
@@ -500,7 +566,7 @@ footer {
 
 #statuscafe-content::before {
     content: '> ';
-    color: #ea59d7;
+    color: var(--accent);
 }
 
 /* ===== IMOOD WIDGET ===== */
@@ -509,7 +575,7 @@ footer {
 }
 
 #imood img {
-    border: 1px solid #ea59d7;
+    border: 1px solid var(--accent);
 }
 
 /* ===== BLOG ===== */
@@ -535,9 +601,9 @@ footer {
 }
 
 .tag-filter button {
-    background: #0a0a1a;
-    border: 1px solid #ea59d7;
-    color: #f2ccee;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    color: var(--tag-color);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     padding: 5px 12px;
@@ -548,8 +614,8 @@ footer {
 
 .tag-filter button:hover,
 .tag-filter button.active {
-    background: #ea59d7;
-    color: #0a0a1a;
+    background: var(--accent);
+    color: var(--ink);
 }
 
 /* 🪄 The border is there the whole time, just INVISIBLE (transparent).
@@ -577,7 +643,8 @@ footer {
 }
 
 .post-card h2 a {
-    color: #ea59d7;
+    color: var(--heading);
+    text-decoration: none;
     font-family: 'VT323', monospace;
     font-size: 28px;
     letter-spacing: 1px;
@@ -603,8 +670,8 @@ footer {
 }
 
 .post-tags a {
-    background-color: #f2ccee;
-    color: #0a0a1a;
+    background-color: var(--tag-color);
+    color: var(--ink);
     font-size: 10px;
     padding: 3px 10px;
     border-radius: 999px;
@@ -614,7 +681,7 @@ footer {
 
 .post-tags a:hover {
     text-shadow: none;
-    background-color: #ea59d7;
+    background-color: var(--accent);
 }
 
 .read-more {
@@ -699,7 +766,7 @@ footer {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    border: 2px solid #ea59d7;
+    border: 2px solid var(--accent);
     object-fit: cover;
     margin-bottom: 12px;
 }
@@ -707,7 +774,7 @@ footer {
 .journal-handle {
     font-family: 'VT323', monospace;
     font-size: 22px;
-    color: #ea59d7;
+    color: var(--heading);
     letter-spacing: 1px;
     text-transform: lowercase;
 }
@@ -720,8 +787,8 @@ footer {
 }
 
 .goal-widget {
-    background-color: #0a0a1a;
-    border: 1px solid #ea59d7;
+    background-color: var(--card-bg);
+    border: 1px solid var(--accent);
     border-radius: 8px;
     padding: 16px;
 }
@@ -734,15 +801,15 @@ footer {
 .goal-name {
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
-    color: #f2ccee;
+    color: var(--tag-color);
     margin-bottom: 10px;
 }
 
 .goal-bar-track {
     width: 100%;
     height: 8px;
-    background-color: #1a0a1a;
-    border: 1px solid #ea59d7;
+    background-color: var(--bar-track);
+    border: 1px solid var(--accent);
     border-radius: 999px;
     overflow: hidden;
     margin-bottom: 6px;
@@ -750,7 +817,7 @@ footer {
 
 .goal-bar-fill {
     height: 100%;
-    background-color: #ea59d7;
+    background-color: var(--accent);
     border-radius: 999px;
     transition: width 0.4s ease;
 }
@@ -763,9 +830,9 @@ footer {
 }
 
 .journal-load-more {
-    background: #0a0a1a;
-    border: 1px solid #ea59d7;
-    color: #f2ccee;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    color: var(--tag-color);
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     padding: 8px 20px;
@@ -775,14 +842,14 @@ footer {
 }
 
 .journal-load-more:hover {
-    background: #ea59d7;
-    color: #0a0a1a;
+    background: var(--accent);
+    color: var(--ink);
 }
 
 .journal-card {
-    background-color: #0a0a1a;
-    border: 1px solid #2a1a2a;
-    border-bottom: 1px solid #ea59d7;
+    background-color: var(--card-bg);
+    border: 1px solid var(--line);
+    border-bottom: 1px solid var(--accent);
     border-radius: 8px;
     padding: 18px 20px;
     margin-bottom: 18px;
@@ -790,7 +857,7 @@ footer {
 }
 
 .journal-card:hover {
-    border-color: #ea59d7;
+    border-color: var(--accent);
 }
 
 .journal-card-header {
@@ -804,7 +871,7 @@ footer {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid #ea59d7;
+    border: 1px solid var(--accent);
     object-fit: cover;
 }
 
@@ -812,7 +879,7 @@ footer {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     font-weight: bold;
-    color: #f9f9f9;
+    color: var(--text);
 }
 
 .journal-card-time {
@@ -823,7 +890,7 @@ footer {
 .journal-card-title {
     font-size: 22px;
     margin-bottom: 8px;
-    color: #ea59d7;
+    color: var(--heading);
 }
 
 .journal-card-body {
@@ -841,7 +908,7 @@ footer {
     gap: 18px;
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid #2a1a2a;
+    border-top: 1px solid var(--line);
 }
 
 .jc-icon {
@@ -854,7 +921,7 @@ footer {
 
 .jc-star:hover {
     opacity: 1;
-    color: #ffd700;
+    color: var(--star);
 }
 
 .jc-web:hover {
@@ -928,8 +995,8 @@ footer {
     }
 }/* highlighted tag name on tag pages */
 .tag-page-name {
-    background-color: #f2ccee;
-    color: #0a0a1a;
+    background-color: var(--tag-color);
+    color: var(--ink);
     font-size: 11px;
     padding: 3px 10px;
     border-radius: 999px;

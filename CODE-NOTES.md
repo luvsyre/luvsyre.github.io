@@ -7,8 +7,20 @@ Claude Code adds a section here every time it builds or changes something.
 ---
 
 ## Color control panel
-*File: `src/style.css`, the `:root { ... }` block at the very top.*
-All your site's colors live in one spot, as named variables like `--accent`. Everywhere else in the CSS says `var(--accent)` instead of typing the color. Change the color once at the top and it changes everywhere. To try a new pink, edit `--accent` and refresh.
+*File: `src/style.css`, the two blocks at the very top (`:root` and `:root[data-theme="marceline"]`).*
+Every color on the site is a named variable like `--accent`, and the rest of the CSS says `var(--accent)` instead of typing the color. The first block is Kaz Kaan (the default). The second block is Marceline and only lists the colors that are *different*; anything it doesn't mention falls back to Kaz Kaan. To try a new pink, change `--accent` (borders, bullets, icons) and/or `--heading` (headings) and refresh. The glow's color is stored as plain numbers in `--glow-rgb` (red, green, blue), because glows need a see-through color and that's the easiest way to theme one.
+If you ever add a new color, put it in the panel with a name, never type a `#hex` straight into a rule. Quick check: search `style.css` for `#`; it should only show up inside those two blocks.
+
+## Theme switching (Kaz Kaan + Marceline)
+*Files: `src/style.css` (control panel, `.theme-toggle`), `src/_includes/layouts/base.njk` (two small scripts + the button).*
+How it works, in order:
+1. A tiny script in `<head>`, **before** the stylesheet, checks the browser's saved choice (`localStorage`, wrapped in `try/catch` in case a browser blocks it). If it says "marceline" it puts `data-theme="marceline"` on the `<html>` tag. Because this happens before anything is painted, you never see a flash of the wrong theme. No saved choice means Kaz Kaan.
+2. The CSS block `:root[data-theme="marceline"]` swaps the variables, so the whole site changes color at once.
+3. The button under the nav is a real `<button>`. Its label always says what it will do ("Switch to Marceline" / "Switch to Kaz Kaan"). It starts `hidden` and the script reveals it, so someone with JavaScript off doesn't see a button that does nothing. Clicking saves the choice and also updates `<meta name="theme-color">` (the phone browser bar color).
+4. The page-to-page fade (view transitions) is untouched, and each new page sets its theme in `<head>` before it shows, so the fade lands on the right colors. Both themes are dark, so `color-scheme: dark` stays.
+To change a Marceline color, edit the second block. To add a third theme, copy that block, rename it (`data-theme="newname"`), and add it to the button script.
+**Links:** in Kaz Kaan, links in paragraphs and posts are underlined and the rest are plain pink. In Marceline *every* link is underlined except the nav, the ticket and the tag pills. That's `--link-underline`.
+**Images with a black background** (the profile photo and the rating sticker) have `class="blend-black"`. `mix-blend-mode: lighten` means "show whichever is lighter, the picture or the page", so their black turns into the page color on Marceline instead of a black box. On Kaz Kaan it changes nothing.
 
 ## Ticket (homepage)
 *Files: `src/index.njk`, `src/style.css` (`.ticket`), `src/assets/ticket.png`.*

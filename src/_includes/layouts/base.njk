@@ -8,7 +8,17 @@
     <!-- Tells the browser "this site is dark" right away, so you never get a white blink. -->
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#000000">
-    <style>html{background:#000;color-scheme:dark}</style>
+    <!-- Theme: runs BEFORE the stylesheet so the right colors are there on the very first paint (no flash).
+         Default is Kaz Kaan; "marceline" is only used if the visitor picked it. More in CODE-NOTES.md: "Theme switching". -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'marceline') {
+                document.documentElement.setAttribute('data-theme', 'marceline');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1a1838');
+            }
+        } catch (e) {}
+    </script>
+    <style>html{background:#000;color-scheme:dark}html[data-theme="marceline"]{background:#1a1838}</style>
 
     <!-- Tab icon. The ?v=2 is a "new version" sticker so browsers fetch the new icon instead of the old cached one. -->
     <link rel="icon" href="{{ basePath }}assets/favicon.ico?v=2" sizes="48x48">
@@ -43,6 +53,10 @@
         <a href="https://luvthinks.tumblr.com" target="_blank">Journal</a>
     </nav>
 
+    <div class="theme-bar">
+        <button type="button" id="theme-toggle" class="theme-toggle" hidden>Switch to Marceline</button>
+    </div>
+
 {{ content | safe }}
 
     <footer>
@@ -53,5 +67,27 @@
         </div>
         <p class="footer-credit">sonny <span class="icon icon-cobweb icon-small" aria-hidden="true"></span> 2024 - present</p>
     </footer>
+
+    <script>
+        /* the theme button: flips the theme, remembers it, and updates its own label */
+        (function () {
+            var btn = document.getElementById('theme-toggle');
+            if (!btn) return;
+            var root = document.documentElement;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            function isMarceline() { return root.getAttribute('data-theme') === 'marceline'; }
+            function label() { btn.textContent = isMarceline() ? 'Switch to Kaz Kaan' : 'Switch to Marceline'; }
+            btn.hidden = false;   /* hidden until here, so people without JavaScript don't see a dead button */
+            label();
+            btn.addEventListener('click', function () {
+                var next = isMarceline() ? 'kaz' : 'marceline';
+                if (next === 'marceline') { root.setAttribute('data-theme', 'marceline'); }
+                else { root.removeAttribute('data-theme'); }
+                if (meta) meta.setAttribute('content', next === 'marceline' ? '#1a1838' : '#000000');
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                label();
+            });
+        })();
+    </script>
 </body>
 </html>
