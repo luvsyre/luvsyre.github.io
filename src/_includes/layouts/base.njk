@@ -22,6 +22,10 @@
     <link rel="preload" href="{{ basePath }}assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ basePath }}assets/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
+{%- if postFont %}
+    <link rel="preload" href="{{ basePath }}assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+
     <link rel="stylesheet" href="{{ basePath }}style.css">
 </head>
 <body>
@@ -44,10 +48,10 @@
     <footer>
         <img src="{{ basePath }}assets/site-button-88x31.gif" alt="Game Over Diaries 88x31 button" width="88" height="31" class="site-button">
         <div class="footer-links">
-            sonny <span class="icon icon-cobweb icon-small" aria-hidden="true"></span> 2024 - present //
-            <a href="https://discord.com/users/541449753733365772" target="_blank">discord</a> //
+            <a href="https://discord.com/users/541449753733365772" target="_blank">discord</a> |
             <a href="mailto:luvsyre11@gmail.com">email</a>
         </div>
+        <p class="footer-credit">sonny <span class="icon icon-cobweb icon-small" aria-hidden="true"></span> 2024 - present</p>
     </footer>
 </body>
 </html>

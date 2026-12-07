@@ -41,12 +41,24 @@ The iframe is `height="122"` (the widget's real height) and has a `title` so scr
 
 ## Game rating graphic
 *Files: `src/index.njk` (the `<img class="game-rating">`), `src/style.css` (`.sidebar-right`, `.game-rating`), `src/assets/game-rating.png`.*
-The rating sticker sits at the bottom of the right column, just above the footer. The trick: the page is a grid, and grid columns are all as tall as the tallest one. Making `.sidebar-right` a flex column and giving the image `margin-top: auto` pushes it to the bottom, even if the column's text is short. `align-self: flex-end` right-aligns it. The picture file is 240x360 (twice as big, so it stays sharp on sharp screens) and shows at 120x180. On phones the columns stack, so it centers instead. Alt text: "Rated G by G.O.D.T.C". To change: edit the width in `.game-rating` and the `width`/`height` on the `<img>` (keep the 2:3 shape). It's 96x144 now (the text on it is still readable); 120x180 was the first size.
+The rating sticker sits at the bottom of the right column, just above the footer. The trick: the page is a grid, and grid columns are all as tall as the tallest one. Making `.sidebar-right` a flex column and giving the image `margin-top: auto` pushes it to the bottom, even if the column's text is short. `align-self: flex-end` right-aligns it. The picture file is 240x360 (twice as big, so it stays sharp on sharp screens) and shows at 120x180. On phones the columns stack, so it centers instead. Alt text: "Rated G by G.O.D.T.C". To change: edit the width in `.game-rating` and the `width`/`height` on the `<img>` (keep the 2:3 shape). It's 120x180. `margin-right: -20px` cancels the sidebar's padding so it hugs the right edge, and `margin-bottom: -10px` nudges it down toward the footer.
 
 ## Pixel icons
 *Files: `src/assets/icons/*.svg`, `src/style.css` (`.icon`), used in `src/index.njk` (sidebar headings) and `base.njk` (footer).*
 The little pink icons next to "Current Status", "Current Mood" and "Last Song" (and the one in the footer) are small SVG files. They're drawn as a *mask*: the icon's shape is cut out of a solid block of `var(--accent)`, so they're always your pink and follow the color panel. Change `--accent` and every icon changes with it. The `<span class="icon icon-cobweb">` is empty on purpose and has `aria-hidden="true"` so screen readers skip it (they're decoration). To add one: drop an SVG in `assets/icons/`, add a line like `.icon-ticket { --icon: url(assets/icons/ticket.svg); }`, then use `<span class="icon icon-ticket" aria-hidden="true"></span>`. `construction.svg` is saved there for the work-in-progress note later (not used yet). Note: masks don't work when you open a page straight from a file, but `npm start` is fine.
 
 ## Footer
-*File: `src/_includes/layouts/base.njk`, `src/style.css` (`footer`).*
-Reads `sonny (cobweb icon) 2024 - present // discord // email`. The cobweb icon replaces the Batak "ᯓ" letter because most fonts show it as an empty box.
+*Files: `src/_includes/layouts/base.njk`, `src/style.css` (`footer`, `.footer-credit`).*
+Two lines under the little button: `discord | email`, then a dim `sonny (cobweb) 2024 - present` in `--text-faint`. The pink line above the footer is gone, so the space comes from `margin-top` on `footer` (raise it for more room). The cobweb is an icon instead of the Batak "ᯓ" letter, which many fonts show as an empty box.
+
+## Icon colors
+*File: `src/style.css`, the `:root` panel (`--icon-silver`) and the `.icon-...` lines.*
+Cobweb icons are pink (`--accent`). The paperclip and headphones use `--icon-silver` (a dim off-white) so they don't compete with the pink headings. Each icon can set its own `--icon-color`; if it doesn't, it uses pink.
+
+## Ticket glow
+*File: `src/style.css`, `.ticket-link:hover`.*
+The pink glow on hover is the `drop-shadow(...)` line. Its last number (0.2) is how strong the glow is; the first (6px) is how far it spreads. Raise them for more glow. The tilt and wiggle are unchanged, and the wiggle is skipped for people with "reduce motion" on.
+
+## Post font
+*Files: `src/assets/fonts/atkinson-hyperlegible-*.woff2`, `src/style.css` (`@font-face`, `.post-body`, `.post-excerpt`), `base.njk` (preload).*
+Blog writing uses Atkinson Hyperlegible, a font made to be easy to read (letters like I, l and 1 look different). It's only used on post text and the little excerpts; everything else keeps JetBrains Mono and VT323. The font files come from the `@fontsource/atkinson-hyperlegible` npm package; I copied the four "latin" files (regular, italic, bold, bold italic) into `assets/fonts/`. Only the regular one is preloaded, and only on pages that show posts (`postFont: true` in the page's front matter turns that on). Post text is 17px with 1.75 line spacing and about 65 characters per line. Links inside writing are underlined so color isn't the only clue.

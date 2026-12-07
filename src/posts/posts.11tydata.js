@@ -5,5 +5,6 @@
 module.exports = {
   layout: "layouts/post.njk",
   basePath: "../",
+  postFont: true,   // base.njk preloads the post font on pages that use it
   permalink: (data) => `blog/${data.page.fileSlug}.html`,
 };

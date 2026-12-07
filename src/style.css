@@ -13,6 +13,7 @@
     --name-pink: #d6b4d2;     /* names on the About cards (later) */
     --tag-bg: #f2ccee;        /* the little tag pills */
     --card-bg: #0a0a1a;       /* blog cards, widgets */
+    --icon-silver: #c8c4ce;   /* paperclip + headphones icons: dim silver so they don't fight the pink */
     --border-faint: rgba(234, 89, 215, 0.35); /* the "quiet" pink border on opened posts */
 
     /* The glow. It used to be 0.6 strength, now about half of that.
@@ -48,6 +49,36 @@
     font-style: normal;
     font-display: swap;
     src: url('assets/fonts/vt323-latin-400-normal.woff2') format('woff2');
+}
+
+/* blog post font, only used on .post-body + excerpts (more in CODE-NOTES.md: "Post font") */
+@font-face {
+    font-family: 'Atkinson Hyperlegible';
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url('assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Atkinson Hyperlegible';
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+    src: url('assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Atkinson Hyperlegible';
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url('assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Atkinson Hyperlegible';
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+    src: url('assets/fonts/atkinson-hyperlegible-latin-700-italic.woff2') format('woff2');
 }
 
 /* =====================================================================
@@ -241,7 +272,7 @@ a:hover {
 @media (hover: hover) {
     .ticket-link:hover {
         transform: rotate(0deg) scale(1.03);
-        filter: drop-shadow(0 0 8px rgba(234, 89, 215, 0.4));
+        filter: drop-shadow(0 0 6px rgba(234, 89, 215, 0.2));   /* half the old glow, was 8px / 0.4 */
     }
 }
 
@@ -305,15 +336,16 @@ a:hover {
     height: 24px;
     margin-right: 8px;
     vertical-align: -5px;
-    background-color: var(--accent);
+    background-color: var(--icon-color, var(--accent));   /* pink unless an icon sets its own */
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
     image-rendering: pixelated;
 }
 .icon-small { width: 16px; height: 16px; margin: 0 4px; vertical-align: -3px; }
+.footer-credit .icon { --icon-color: var(--text-faint); }   /* footer web matches the dim text */
 .icon-cobweb { --icon: url(assets/icons/cobweb.svg); }
-.icon-paperclip { --icon: url(assets/icons/paperclip.svg); }
-.icon-headphones { --icon: url(assets/icons/headphones.svg); }
+.icon-paperclip { --icon: url(assets/icons/paperclip.svg); --icon-color: var(--icon-silver); }
+.icon-headphones { --icon: url(assets/icons/headphones.svg); --icon-color: var(--icon-silver); }
 
 /* right column is a flex column so the rating can sit at the bottom (more in CODE-NOTES.md: "Game rating graphic") */
 .sidebar-right {
@@ -322,9 +354,11 @@ a:hover {
 }
 
 .game-rating {
-    width: 96px;
+    width: 120px;
     height: auto;          /* keeps the picture from stretching */
     margin-top: auto;      /* pushes it to the bottom of the column */
+    margin-right: -20px;   /* cancels the sidebar's padding so it hugs the right edge */
+    margin-bottom: -10px;  /* nudges it a bit lower, toward the footer */
     align-self: flex-end;  /* right-aligned */
 }
 
@@ -339,6 +373,10 @@ a:hover {
 /* ===== MAIN CONTENT ===== */
 .main-content {
     padding: 20px;
+}
+
+.main-content h2 {
+    text-align: center;   /* lines "Hi!" up with the intro + ticket */
 }
 
 .links-section {
@@ -411,10 +449,14 @@ a:hover {
 /* ===== FOOTER ===== */
 footer {
     text-align: center;
-    margin-top: 40px;
+    margin-top: 60px;   /* breathing room instead of a line */
     padding-top: 20px;
-    border-top: 1px solid #ea59d7;
     font-size: 12px;
+}
+
+.footer-credit {
+    margin: 8px 0 0;
+    color: var(--text-faint);
 }
 
 .site-button {
@@ -436,7 +478,7 @@ footer {
     border: 1px solid #ea59d7;
     border-radius: 4px;
     font-family: 'JetBrains Mono', monospace;
-    color: #f9f9f9;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -453,7 +495,7 @@ footer {
 #statuscafe-content {
     margin: 0;
     line-height: 1.5;
-    color: #f9f9f9;
+    color: var(--text);
 }
 
 #statuscafe-content::before {
@@ -548,7 +590,7 @@ footer {
 }
 
 .post-excerpt {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
     margin-bottom: 14px;
 }
@@ -605,8 +647,6 @@ footer {
 }
 
 .post-full .post-body {
-    font-size: 14px;
-    line-height: 1.8;
     margin-top: 20px;
 }
 
@@ -840,7 +880,7 @@ footer {
 
     .game-rating {
         align-self: center;  /* centered on phones */
-        margin-top: 20px;
+        margin: 20px 0 0;
     }
     
     .main-content {
@@ -899,13 +939,23 @@ footer {
 
 /* ===== READABILITY (post bodies only) ===== */
 .post-full .post-body {
-    font-size: 15px;
-    color: #e8e8e8;
-    letter-spacing: 0.01em;
+    font-family: 'Atkinson Hyperlegible', sans-serif;   /* more in CODE-NOTES.md: "Post font" */
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 65ch;
+    color: var(--text);
 }
 
 .post-excerpt {
-    color: #e0e0e0;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    color: var(--text-soft);
+}
+
+/* links in writing get an underline so color isn't the only clue */
+.post-body a,
+p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* ===== 📝 LISTS INSIDE BLOG POSTS =====
